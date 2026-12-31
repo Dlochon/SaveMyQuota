@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>../Windows/Quota.ico</ApplicationIcon>
+    <AssemblyName>UpdateSaveMyQuota</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup><EmbeddedResource Include="../tools/runtime.txt" LogicalName="runtime.txt" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Core/Ui.cs" Link="Ui.cs" />
+    <EmbeddedResource Include="../Core/English.json" LogicalName="SaveMyQuota.English.json" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>../Windows/Quota.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="../Core/*.cs" Link="Core/%(Filename)%(Extension)" /></ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../Core/English.json" LogicalName="SaveMyQuota.English.json" />
+  </ItemGroup>
+</Project>

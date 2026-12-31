@@ -1,0 +1,13 @@
+.lab/
+/tmp-*/
+bin/
+obj/
+dist/
+.vs/
+*.user
+*.dpapi
+*.zip
+/ROADMAP.md
+/docs/morning.md
+/docs/findings.md
+__pycache__/

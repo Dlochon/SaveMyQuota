@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>../Windows/Quota.ico</ApplicationIcon>
+    <StartupObject>IsolatedMonitor</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Uninstall/Cleanup.cs" Link="Cleanup.cs" />
+    <ProjectReference Include="../Core/Core.csproj" />
+    <Compile Include="../Windows/Program.cs" Link="Monitor.cs" />
+    <Compile Include="../Windows/Dashboard.cs" Link="Dashboard.cs" />
+    <Compile Include="../Windows/Companion.cs" Link="Companion.cs" />
+    <Compile Include="../Windows/RestartStore.cs" Link="RestartStore.cs" />
+    <Compile Include="../Windows/Automatic.cs" Link="Automatic.cs" />
+    <Compile Include="../Windows/Guide.cs" Link="Guide.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Update/Bundle.cs" Link="Bundle.cs" />
+    <Compile Include="../Windows/Updates.cs" Link="Updates.cs" />
+  </ItemGroup>
+</Project>
+

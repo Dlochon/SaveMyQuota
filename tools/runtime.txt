@@ -1,0 +1,13 @@
+Core.dll
+CodexReserve.exe
+CodexReserve.dll
+CodexReserve.deps.json
+CodexReserve.runtimeconfig.json
+SaveMyQuota.Check.exe
+SaveMyQuota.Check.dll
+SaveMyQuota.Check.deps.json
+SaveMyQuota.Check.runtimeconfig.json
+Uninstall.exe
+Uninstall.dll
+Uninstall.deps.json
+Uninstall.runtimeconfig.json
