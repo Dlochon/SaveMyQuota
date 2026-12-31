@@ -2,6 +2,10 @@
 
 [简体中文](README.md) · Windows x64 · 0.12.0-preview.16 preview · [MIT](LICENSE)
 
+[![Download for Windows (x64 ZIP)](https://raw.githubusercontent.com/Dlochon/SaveMyQuota/main/docs/download-en.svg)](https://github.com/Dlochon/SaveMyQuota/releases/download/v0.12.0-preview.16/Save-My-Quota-0.12.0-preview.16.zip)
+
+Extract the entire ZIP, then double-click **CodexReserve.exe**.
+
 *GPT translated this README from the [Chinese original](README.md). If anything is unclear, please refer to the Chinese version.*
 
 Ever since ChatGPT and Codex started sharing my quota, one thing’s been driving me up the wall.
@@ -14,7 +18,7 @@ So I figured, why not get Codex to stop a little early and leave me some quota f
 
 That’s how this little app came about. Come to think of it, Codex helped me build quite a bit of it, too. Thanks, Codex.
 
-[Download for Windows](https://github.com/Dlochon/SaveMyQuota/releases) · [Privacy and feedback](PRIVACY.md)
+[Download for Windows](https://github.com/Dlochon/SaveMyQuota/releases/download/v0.12.0-preview.16/Save-My-Quota-0.12.0-preview.16.zip) · [Privacy and feedback](PRIVACY.md)
 
 <img src="docs/overview.png" width="480" alt="Chinese interface showing five-hour and weekly balances, reset times and stop thresholds">
 

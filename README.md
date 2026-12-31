@@ -2,6 +2,10 @@
 
 [English](README.en.md) · Windows x64 · 0.12.0-preview.16 预览版 · [MIT](LICENSE)
 
+[![下载 Windows 版 (x64 ZIP)](https://raw.githubusercontent.com/Dlochon/SaveMyQuota/main/docs/download-zh.svg)](https://github.com/Dlochon/SaveMyQuota/releases/download/v0.12.0-preview.16/Save-My-Quota-0.12.0-preview.16.zip)
+
+完整解压 ZIP，双击 **CodexReserve.exe**。
+
 自从 OpenAI 把额度合并成一个大额度池之后，我就一直饱受这个问题的困扰。
 
 聊天聊多了，Codex 这边干不了活，这个大家应该都体验到了。但是我发现 Codex 用超了，聊天都费劲。
@@ -12,7 +16,7 @@
 
 于是就有了这个小工具，不过说起来这个软件Codex也帮了不少忙，谢谢Codex。
 
-[下载 Windows 版](https://github.com/Dlochon/SaveMyQuota/releases) · [快速开始](快速开始.txt) · [隐私与问题反馈](PRIVACY.md)
+[下载 Windows 版](https://github.com/Dlochon/SaveMyQuota/releases/download/v0.12.0-preview.16/Save-My-Quota-0.12.0-preview.16.zip) · [快速开始](快速开始.txt) · [隐私与问题反馈](PRIVACY.md)
 
 <img src="docs/overview.png" width="480" alt="额度保护首页，显示五小时和每周额度、重置时间及可编辑的停工线">
 
