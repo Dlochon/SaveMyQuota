@@ -5,7 +5,10 @@ using System.Threading.Channels;
 
 internal static class Program
 {
-    internal static string Pipe => Hook.PipeName(Environment.ProcessPath!);
+    // Keep hook, pipe and resume identities stable even when starting via the public apphost.
+    internal static string HookExe => string.Equals(Path.GetFileName(Environment.ProcessPath),"Save My Quota.exe",StringComparison.OrdinalIgnoreCase)
+        ? Path.Combine(AppContext.BaseDirectory,"CodexReserve.exe") : Environment.ProcessPath!;
+    internal static string Pipe => Hook.PipeName(Program.HookExe);
     internal static string Local => Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
     internal static string Home => Environment.GetEnvironmentVariable("CODEX_HOME")
         ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".codex");
@@ -18,13 +21,13 @@ internal static class Program
         if (args is ["hook"] or ["compact"])
         {
             Ui.Initialize();
-            string destination=Hook.Destination(Environment.ProcessPath!,Home,Path.Combine(Local,"CodexReserve"));
+            string destination=Hook.Destination(Program.HookExe,Home,Path.Combine(Local,"CodexReserve"));
             Hook.Run(destination, Console.OpenStandardInput(), Console.Out,compact:args[0]=="compact").GetAwaiter().GetResult();
             return;
         }
         if (args is ["sample"])
         {
-            Console.WriteLine(Hook.Configuration(Environment.ProcessPath!));
+            Console.WriteLine(Hook.Configuration(Program.HookExe));
             return;
         }
         bool waitForDesktop=args is ["--follow"];
@@ -34,10 +37,15 @@ internal static class Program
         using var activate=new EventWaitHandle(false,EventResetMode.AutoReset,name+".show");
         bool hidden=args.Length!=0;
         if(!first){if(!hidden)activate.Set();return;}
+        using var remove=new EventWaitHandle(false,EventResetMode.AutoReset,Hook.RemovalSignal(HookExe));
         if(waitForDesktop)
         {
             while(!Companion.DesktopOpen())
-                if(activate.WaitOne(6000)){hidden=false;break;}
+            {
+                int request=WaitHandle.WaitAny([remove,activate],6000);
+                if(request==0)return;
+                if(request==1){hidden=false;break;}
+            }
         }
         Ui.Initialize();
         ApplicationConfiguration.Initialize();
@@ -47,7 +55,7 @@ internal static class Program
             if(hidden){form.Hide();form.ShowInTaskbar=true;form.Opacity=1;}
         };
         using var wake=new System.Windows.Forms.Timer {Interval=500};
-        wake.Tick+=(_,_)=>{if(activate.WaitOne(0))form.Restore();};
+        wake.Tick+=(_,_)=>{if(remove.WaitOne(0))form.QuitForRemoval();else if(activate.WaitOne(0))form.Restore();};
         wake.Start();
         Application.Run(form);
     }
@@ -157,6 +165,14 @@ sealed partial class MonitorForm : Form
     }
 
     internal void Restore() { Show(); WindowState = FormWindowState.Normal; SizePage(); Activate(); }
+    internal void QuitForRemoval()
+    {
+        check=null;
+        compactReminder=null;
+        stop.Cancel();
+        try{CancelAuto();}catch(IOException){ /* The uninstaller retries after exit. */ }
+        Quit();
+    }
     void Quit() { quitting = true; Close(); }
     protected override void OnFormClosing(FormClosingEventArgs e)
     {
@@ -321,7 +337,7 @@ sealed partial class MonitorForm : Form
             if (!Path.IsPathFullyQualified(home) || !Directory.Exists(home)
                 || File.GetAttributes(home).HasFlag(FileAttributes.ReparsePoint)) throw new IOException();
             string path = Path.Combine(home, "hooks.json");
-            string config = Hook.Configuration(Environment.ProcessPath!);
+            string config = Hook.Configuration(Program.HookExe);
             if (File.Exists(path))
             {
                 MessageBox.Show(this, File.ReadAllText(path) == config
@@ -329,7 +345,7 @@ sealed partial class MonitorForm : Form
                     : Ui.T("已有 hooks.json，未改动。请按 README 合并 PostToolUse。"));
                 return;
             }
-            if (MessageBox.Show(this, Ui.F("将新建 {0}\n适用于此用户目录下所有加载 Hook 的本地会话。Hook 会短暂读取工具数据，向本机发送标识摘要。写出收尾请求后还会传递会话和轮次 ID，用于只读核对状态。退出监控后配置仍在。\n\n要添加的命令\n{1}\n\n下一步将在本窗口核对授权。",path,Hook.Command(Environment.ProcessPath!)), Ui.T("配置确认"), MessageBoxButtons.OKCancel) != DialogResult.OK) return;
+            if (MessageBox.Show(this, Ui.F("将新建 {0}\n适用于此用户目录下所有加载 Hook 的本地会话。Hook 会短暂读取工具数据，向本机发送标识摘要。写出收尾请求后还会传递会话和轮次 ID，用于只读核对状态。退出监控后配置仍在。\n\n要添加的命令\n{1}\n\n下一步将在本窗口核对授权。",path,Hook.Command(Program.HookExe)), Ui.T("配置确认"), MessageBoxButtons.OKCancel) != DialogResult.OK) return;
             using (var file = new FileStream(path, FileMode.CreateNew, FileAccess.Write))
                 file.Write(System.Text.Encoding.UTF8.GetBytes(config));
             feedback.Text = Ui.T("已添加连接，正在检查 Codex 审核状态。");
@@ -367,7 +383,7 @@ sealed partial class MonitorForm : Form
                     UpdateReading(await client.Read(timeout.Token));
                     try
                     {
-                        var result = await client.ReviewHook(Environment.ProcessPath!,Program.Home,timeout.Token);
+                        var result = await client.ReviewHook(Program.HookExe,Program.Home,timeout.Token);
                         Post(()=> { if (!reviewing && !checking) Display(result); });
                     }
                     catch (Exception) { client.Dispose(); client=null; Post(()=> { if (!reviewing) Display(Review.Unavailable); }); }
@@ -403,6 +419,7 @@ sealed partial class MonitorForm : Form
         bool early=false;
         return new((session,key)=>
         {
+                if(stop.IsCancellationRequested)return false;
                 var scope=parent??session;
                 var effective=parent==null && plan?.Matches(session,key)==true?plan.Policy:settings;
                 bool paused=protectionBreak?.Suppress(key,data,at)==true;
@@ -432,7 +449,7 @@ sealed partial class MonitorForm : Form
                         }
                         RefreshState();
                     });
-                return ask;
+                return ask&&!stop.IsCancellationRequested;
         },(session,key)=>{
             batchRequest=!early&&parent==null&&level!=StopLevel.None&&batch!=null&&group==batch&&
                 batch.Matches(session,key,data,at);

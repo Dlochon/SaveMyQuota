@@ -6,9 +6,44 @@ using System.Diagnostics;
 // The Python harness provides a new home, a copied hook executable and synthetic turn IDs.
 static class IsolatedMonitor
 {
+    static void TestRemoval(string archive)
+    {
+        foreach(bool extra in new[]{false,true})
+        {
+            var temp=Directory.CreateTempSubdirectory("SMQ 卸载 [test] ");
+            try
+            {
+                System.IO.Compression.ZipFile.ExtractToDirectory(archive,temp.FullName);
+                var root=Path.Combine(temp.FullName,"Save My Quota");
+                var dir=Path.Combine(root,"Resources");
+                var entry=Path.Combine(root,"Save My Quota.exe");
+                var doc=Path.Combine(dir,"README.md");
+                var personal=Path.Combine(root,"personal.txt");
+                if(extra){File.WriteAllText(personal,"user");File.WriteAllText(doc,"changed");}
+                var files=Remnants.Verified(dir,true);
+                Cleanup.Remove(dir,temp.FullName,()=>null,()=>throw new Exception("startup"),entry);
+                File.Delete(entry);
+                File.Delete(Path.Combine(dir,"Update","Entry.exe"));
+                using var child=Process.Start(new ProcessStartInfo(Environment.ProcessPath!,"finish-wait"){UseShellExecute=false,CreateNoWindow=true})!;
+                using var helper=Cleanup.Finish(dir,true,files,child.Id,"","");
+                if(!helper.WaitForExit(20000)||helper.ExitCode!=0)throw new Exception("cleanup helper");
+                if(!extra&&Directory.Exists(root))throw new Exception("leftovers: "+string.Join(", ",Directory.GetFiles(root,"*",SearchOption.AllDirectories)));
+                if(extra&&(File.ReadAllText(doc)!="changed"||File.ReadAllText(personal)!="user"||Directory.GetFiles(root,"*",SearchOption.AllDirectories).Length!=2))
+                    throw new Exception("modified or unknown files");
+            }
+            finally{temp.Delete(true);}
+        }
+        Console.WriteLine("PASS uninstall removes installation directory, preserves modified and unrelated files");
+    }
     [STAThread]
     static void Main(string[] args)
     {
+        if(args is ["finish-wait"]){Thread.Sleep(900);return;}
+        if(args is ["remove-package",var portable])
+        {
+            TestRemoval(portable);
+            return;
+        }
         if(args is ["update",var archive])
         {
             UpdateTests.Run(archive).GetAwaiter().GetResult();
@@ -61,8 +96,37 @@ static class IsolatedMonitor
             hidden.HiddenDialogs(dir);
             return;
         }
+        if(args is ["quit-child",var ipcToken]&&Guid.TryParseExact(ipcToken,"N",out _))
+        {
+            ApplicationConfiguration.Initialize();
+            var ipcRoot=Path.Combine(Path.GetTempPath(),"SMQ-"+ipcToken);
+            var ipcExe=Path.Combine(ipcRoot,"CodexReserve.exe");
+            using var ipcMutex=new Mutex(true,ipcToken,out var ipcFirst);
+            if(!ipcFirst)throw new Exception("test collision");
+            using var ipcSignal=new EventWaitHandle(false,EventResetMode.AutoReset,Hook.RemovalSignal(ipcExe));
+            using var ipcReady=EventWaitHandle.OpenExisting(ipcToken+".ready");
+            using var ipcForm=new MonitorForm(ipcRoot,Hook.PipeName(ipcExe),()=>throw new Exception("offline")){Opacity=0,ShowInTaskbar=false};
+            using var ipcTimer=new System.Windows.Forms.Timer{Interval=100};
+            var ipcDeadline=Stopwatch.StartNew();
+            ipcTimer.Tick+=(_,_)=>{
+                if(ipcDeadline.ElapsedMilliseconds>10000)throw new Exception("timeout");
+                if(ipcSignal.WaitOne(0))ipcForm.QuitForRemoval();
+            };
+            ipcTimer.Start();ipcReady.Set();
+            Application.Run(ipcForm);
+            return;
+        }
         if(args is ["lifecycle"])
         {
+            var ipcId=Guid.NewGuid().ToString("N");
+            using var ipcReady=new EventWaitHandle(false,EventResetMode.AutoReset,ipcId+".ready");
+            using var ipcChild=Process.Start(new ProcessStartInfo(Environment.ProcessPath!,"quit-child "+ipcId){UseShellExecute=false,CreateNoWindow=true})!;
+            if(!ipcReady.WaitOne(10000))throw new Exception("ipcChild startup");
+            using var ipcGuard=Mutex.OpenExisting(ipcId);
+            var pretend=Path.Combine(Path.GetTempPath(),"SMQ-"+ipcId,"CodexReserve.exe");
+            if(!Cleanup.Acquire(ipcGuard,pretend)||!ipcChild.WaitForExit(5000)||ipcChild.ExitCode!=0)throw new Exception("quit IPC");
+            ipcGuard.ReleaseMutex();
+            Console.WriteLine("PASS cross-process removal while monitoring offline");
             var temp=Directory.CreateTempSubdirectory("smq-lifecycle-");
             try{MonitorForm.Lifecycle(temp.FullName);}
             finally{temp.Delete(true);}

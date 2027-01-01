@@ -371,7 +371,7 @@ sealed partial class MonitorForm
                 try
                 {
                 if(!Active()||plan.Closed)return;
-                if(!plan.Exhaust && await client.ReviewHook(Environment.ProcessPath!,Program.Home,token)!=Review.Ready ||
+                if(!plan.Exhaust && await client.ReviewHook(Program.HookExe,Program.Home,token)!=Review.Ready ||
                     !(await client.Recent(token)).Any(x=>x.Thread==head.Id.Thread))throw new InvalidOperationException();
                 live=await client.Read(token);
                 if(!plan.Eligible(live,DateTimeOffset.UtcNow) ||

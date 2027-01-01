@@ -1,10 +1,10 @@
 # Save My Quota
 
-[简体中文](README.md) · Windows x64 · 0.12.0-preview.16 preview · [MIT](LICENSE)
+[简体中文](README.md) · Windows x64 · 0.12.0-preview.19 preview · [MIT](LICENSE)
 
-[![Download for Windows (x64 ZIP)](https://raw.githubusercontent.com/Dlochon/SaveMyQuota/main/docs/download-en.svg)](https://github.com/Dlochon/SaveMyQuota/releases/download/v0.12.0-preview.16/Save-My-Quota-0.12.0-preview.16.zip)
+[![Download for Windows (x64 EXE)](https://raw.githubusercontent.com/Dlochon/SaveMyQuota/main/docs/download-en.svg)](https://github.com/Dlochon/SaveMyQuota/releases/download/v0.12.0-preview.19/Save-My-Quota-Setup-0.12.0-preview.19.exe)
 
-Extract the entire ZIP, then double-click **CodexReserve.exe**.
+[Portable ZIP](https://github.com/Dlochon/SaveMyQuota/releases/download/v0.12.0-preview.19/Save-My-Quota-Portable-0.12.0-preview.19.zip) · Extract the entire folder and open **Save My Quota.exe**.
 
 *GPT translated this README from the [Chinese original](README.md). If anything is unclear, please refer to the Chinese version.*
 
@@ -18,7 +18,7 @@ So I figured, why not get Codex to stop a little early and leave me some quota f
 
 That’s how this little app came about. Come to think of it, Codex helped me build quite a bit of it, too. Thanks, Codex.
 
-[Download for Windows](https://github.com/Dlochon/SaveMyQuota/releases/download/v0.12.0-preview.16/Save-My-Quota-0.12.0-preview.16.zip) · [Privacy and feedback](PRIVACY.md)
+[Download for Windows](https://github.com/Dlochon/SaveMyQuota/releases/download/v0.12.0-preview.19/Save-My-Quota-Setup-0.12.0-preview.19.exe) · [Privacy and feedback](PRIVACY.md)
 
 <img src="docs/overview.png" width="480" alt="Chinese interface showing five-hour and weekly balances, reset times and stop thresholds">
 
@@ -36,11 +36,11 @@ That’s how this little app came about. Come to think of it, Codex helped me bu
 
 ## Get started
 
-You need Windows x64, the .NET 8 Desktop Runtime and a signed-in official Codex client. This preview has no Windows publisher signature. Check the ZIP name and SHA-256 on the release page.
+You need Windows x64, the .NET 8 Desktop Runtime and a signed-in official Codex client. This preview has no Windows publisher signature. Check the download name and SHA-256 on the release page.
 
-1. Download `Save-My-Quota-0.12.0-preview.16.zip`, extract the entire archive to a permanent folder and open **CodexReserve.exe**. The app starts in monitor-only mode. Close the window and hover over the tray icon to see balances and reset times.
+1. Use **Change** to choose another location if needed. Select **Install**, then **Open** or let setup close automatically. Use the Start menu next time. For the portable edition, keep the Resources folder beside the executable. The app starts in monitor-only mode. Close the window and hover over the tray icon to see balances and reset times.
 2. Enable protection and set your five-hour and weekly thresholds. They default to 15% and 5%. Either can trigger a stop request. Set a threshold to 0 to disable it.
-3. On first connection, Codex needs permission to notify Save My Quota after a tool runs. Check the path in the dialog. If you extracted the app to `D:\SaveMyQuota`, for example, the command should read `D:\SaveMyQuota\CodexReserve.exe hook`. If it matches the program you just opened, choose **OK**, then **Yes**. Otherwise, cancel.
+3. On first connection, Codex needs permission to notify Save My Quota after a tool runs. Check the path in the dialog. If you extracted the app to `D:\SaveMyQuota`, for example, the command should read `D:\SaveMyQuota\Resources\CodexReserve.exe hook`. This is the internal Codex hook. If the path matches your installation, choose **OK**, then **Yes**. Otherwise, cancel.
 
 **How do I know it’s connected?** After authorization, open a new local chat in Codex and ask it to run a command to list the files in the current folder. Then check the latest tool call time in Save My Quota’s settings. If it matches the command you just ran, the app received the notification.
 
@@ -71,11 +71,13 @@ Report problems to [my@dlochon.com](mailto:my@dlochon.com) with the app version,
 <details>
 <summary>Setup, updates and removal</summary>
 
-Use a private, stable installation directory with .NET 8 Desktop Runtime and the official signed-in CLI. The app checks the resolved executable with Windows trust verification using cached data and checks the OpenAI publisher name. It prefers the standalone installation and then one unambiguous desktop engine. Under Settings → Codex connection choose a signed local codex.exe or reset detection. The local cli.path preference takes effect on restart. Disable protection and save before disconnecting a standalone Hook file. Custom files are preserved. Start CodexReserve.exe for monitoring only. To enable wrap-up, select Ask Codex to save progress and stop at these limits under Protect, set thresholds and click Connect + enable. Review the exact command before approval. For separate setup and testing, use Connect Codex to review and create a missing hooks.json. For an existing file, back it up and merge only the PostToolUse entry from `./CodexReserve.exe sample | Out-String`. Choose Review access and approve only the exact command shown in the review dialog, open a new test session, check that the hook timestamp updates, enable Ask Codex to save progress and stop at these limits and save with Save and enable. Zero disables a window. Confirm the task actually ended before continuing manually.
+Use a private, stable installation directory with .NET 8 Desktop Runtime and the official signed-in CLI. The app checks the resolved executable with Windows trust verification using cached data and checks the OpenAI publisher name. It prefers the standalone installation and then one unambiguous desktop engine. Under Settings → Codex connection choose a signed local codex.exe or reset detection. The local cli.path preference takes effect on restart. Disable protection and save before disconnecting a standalone Hook file. Custom files are preserved. Start Save My Quota.exe for monitoring only. To enable wrap-up, select Ask Codex to save progress and stop at these limits under Protect, set thresholds and click Connect + enable. Review the exact command before approval. For separate setup and testing, use Connect Codex to review and create a missing hooks.json. For an existing file, back it up and merge only the PostToolUse entry from `& ".\Save My Quota.exe" sample | Out-String`. Choose Review access and approve only the exact command shown in the review dialog, open a new test session, check that the hook timestamp updates, enable Ask Codex to save progress and stop at these limits and save with Save and enable. Zero disables a window. Confirm the task actually ended before continuing manually.
 
 For one thread, use Select chat… to request up to 50 recent unarchived threads for the current account. Titles stay in memory. Returned previews are not displayed or stored. Check for a tool event before relying on an existing thread. The app stores a fingerprint of the selected thread.
 
-Only trust binaries and directories you control. No official endorsement or guarantee of account safety. Follow [applicable terms](https://openai.com/policies/terms-of-use/). Close hides to tray. Revoke pending grants and cancel scheduled checks before uninstalling. No service is installed. Optional Start with Codex under Settings adds SaveMyQuota to the current user’s Windows Run key. At next sign-in it waits for the Store desktop app and monitors silently until you exit. Disable before moving. To uninstall, exit the tray app and run Uninstall.exe. It removes only the matching startup command and backs up an unmodified standalone hook configuration. Manually deleting the folder skips cleanup.
+Only trust binaries and directories you control. No official endorsement or guarantee of account safety. Follow [applicable terms](https://openai.com/policies/terms-of-use/). Close hides to tray. No service is installed. Optional Start with Codex under Settings adds SaveMyQuota to the current user’s Windows Run key. At next sign-in it waits for the Store desktop app and monitors silently until you exit. Disable before moving. To uninstall, use Windows Settings → Apps or run Resources\Uninstall.exe for the portable edition. It closes this copy, cancels pending resumes, removes its startup entry and backs up the configuration before removing matching hooks. Unrecognized custom commands pause removal. Messages already sent and legacy schedules in Codex are unaffected. Windows PowerShell removes verified documentation, the uninstaller and empty directories after exit. Personal settings, backups and extra files remain. Manually deleting the folder skips cleanup.
+
+Existing users should update in place to keep their CodexReserve.exe hook path. Before moving to Setup or Portable, disable Start with Codex, cancel pending resumes and exit the old app. Review the new hook path after moving. The ZIP without Portable is for the updater.
 
 Use Settings → Check updates to check the 30 most recent GitHub releases of Dlochon/SaveMyQuota. Stable builds stay on stable. Choose Update now to confirm. Finish tasks first and cancel pending resume grants, tests and pauses. The app verifies the GitHub SHA-256 digest, the update manifest signature and all file hashes. It then backs up replaced files in the original directory and restarts. Monitoring briefly stops. Temporary rules are lost. For older builds without this button, exit from the tray, extract the new ZIP separately and run Update\UpdateSaveMyQuota.exe inside it. Select the old CodexReserve.exe.
 
@@ -132,6 +134,7 @@ $env:SMQ_BUILD='WindowPreview'
 python -X utf8 Tests/isolated.py --tray
 # Maintainer only, with local signing key. For development run dist/WindowPreview.
 # python -X utf8 tools/package.py
+# python -X utf8 tools/distribute.py --test  # Build installer and portable ZIP on Windows
 ```
 
 Tests use an isolated Codex home, real App Servers and scripted loopback responses. Only the owning server could steer a turn. The observer incorrectly reported an active turn as interrupted. The verifier rejected this incomplete record. The owner emitted matching terminal events and continued the same thread. Hook discovery was tested without granting trust. The off-screen tray harness runs a copied executable with synthetic events and quota. A test adapter passes the output to the owning server. Replace --tray with --challenge to test the one-shot challenge. A separate opt-in experiment with a real model successfully steered and continued a temporary thread. Desktop hook delivery passed a one-step acceptance test. Two separate live App Server tests stopped after two of five edits and resumed with the original files intact.

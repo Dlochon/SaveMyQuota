@@ -8,6 +8,8 @@ internal sealed record Bundle(string Version,Dictionary<string,string> Files)
 {
     const string Key="MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAETK/FPRE+4pOD6zJkb6bUHUt5t5P0iyj7gDNH7fIxmQNpUkgRe2PUzrMXmlW47BS4aXL6G5ELZsH8udDxRMTeXw==";
     internal const int Limit=32*1024*1024;
+    internal const string Entry="Save My Quota.exe";
+    internal const string Host="Update/Entry.exe";
     internal const string Helper="Update/UpdateSaveMyQuota.exe";
     internal static string Current=>Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion.Split('+')[0];
     internal static Version Order(string version)

@@ -3,10 +3,12 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
-    <ApplicationIcon>../Windows/Quota.ico</ApplicationIcon>
+
   </PropertyGroup>
   <ItemGroup><Compile Include="../Core/*.cs" Link="Core/%(Filename)%(Extension)" /></ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="../Core/English.json" LogicalName="SaveMyQuota.English.json" />
   </ItemGroup>
+  <ItemGroup><Compile Include="../Setup/Registration.cs" Link="Registration.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="../Setup/Remnants.cs" Link="Remnants.cs" /></ItemGroup>
 </Project>

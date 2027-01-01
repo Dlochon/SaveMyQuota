@@ -59,8 +59,35 @@ sealed partial class MonitorForm
         if(Previous(dir,old)!=null)throw new Exception("custom config");
         try{Disconnect(dir,exe);throw new Exception("custom connection removed");}
         catch(InvalidDataException){}
-        try {Cleanup.Remove(dir,dir,()=>startupValue,()=>startupValue=null);throw new Exception("custom config overwritten");}
-        catch(InvalidDataException){}
+        if(Cleanup.Detach(File.ReadAllText(file),exe)!=null)throw new Exception("formatted hook");
+        var mixed=System.Text.Json.Nodes.JsonNode.Parse(Hook.WithCompact(exe))!;
+        mixed["hooks"]!["PostToolUse"]![0]!["hooks"]!.AsArray().Add(new {type="command",command="keep"});
+        var kept=Cleanup.Detach(mixed.ToJsonString(),exe)!;
+        if(!kept.Contains("keep")||kept.Contains("PostCompact")||kept.Contains("CodexReserve.exe"))throw new Exception("mixed hooks");
+        var scope=Hook.PipeName(exe);
+        using(var ready=new ManualResetEventSlim())
+        using(var guard=new Mutex())
+        using(var quit=new EventWaitHandle(false,EventResetMode.AutoReset,Hook.RemovalSignal(exe)))
+        {
+            var owner=new Thread(()=>{
+                guard.WaitOne();
+                ready.Set();
+                if(!quit.WaitOne(5000))throw new Exception("no shutdown");
+                guard.ReleaseMutex();
+            });
+            owner.Start();ready.Wait();
+            if(Cleanup.Acquire(guard,old)||!Cleanup.Acquire(guard,exe))throw new Exception("scoped shutdown");
+            guard.ReleaseMutex();owner.Join();
+        }
+        using(var form=new MonitorForm(dir,scope,()=>throw new Exception("must stay offline")))
+        {
+            var ticket=Path.Combine(dir,scope+".resume");
+            File.WriteAllText(ticket,"test");
+            form.Opacity=0;form.ShowInTaskbar=false;form.Show();form.Hide();
+            form.QuitForRemoval();
+            if(!form.IsDisposed||File.Exists(ticket))throw new Exception("tray shutdown");
+        }
+        Console.WriteLine("PASS scoped quit, tray exit, ticket removal, mixed hooks");
         foreach(var encoded in new[]{exe.Replace('\\','/'),exe.Replace(@"\",@"\u005C")})
         {
             var custom="{\"hooks\":[{\"command\":\""+encoded+" --hook\"}]}";

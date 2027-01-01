@@ -1,10 +1,10 @@
 # Save My Quota
 
-[English](README.en.md) · Windows x64 · 0.12.0-preview.16 预览版 · [MIT](LICENSE)
+[English](README.en.md) · Windows x64 · 0.12.0-preview.19 预览版 · [MIT](LICENSE)
 
-[![下载 Windows 版 (x64 ZIP)](https://raw.githubusercontent.com/Dlochon/SaveMyQuota/main/docs/download-zh.svg)](https://github.com/Dlochon/SaveMyQuota/releases/download/v0.12.0-preview.16/Save-My-Quota-0.12.0-preview.16.zip)
+[![下载 Windows 版 (x64 EXE)](https://raw.githubusercontent.com/Dlochon/SaveMyQuota/main/docs/download-zh.svg)](https://github.com/Dlochon/SaveMyQuota/releases/download/v0.12.0-preview.19/Save-My-Quota-Setup-0.12.0-preview.19.exe)
 
-完整解压 ZIP，双击 **CodexReserve.exe**。
+[免安装绿色版 ZIP](https://github.com/Dlochon/SaveMyQuota/releases/download/v0.12.0-preview.19/Save-My-Quota-Portable-0.12.0-preview.19.zip) · 完整解压后双击 **Save My Quota.exe**。
 
 自从 OpenAI 把额度合并成一个大额度池之后，我就一直饱受这个问题的困扰。
 
@@ -16,7 +16,7 @@
 
 于是就有了这个小工具，不过说起来这个软件Codex也帮了不少忙，谢谢Codex。
 
-[下载 Windows 版](https://github.com/Dlochon/SaveMyQuota/releases/download/v0.12.0-preview.16/Save-My-Quota-0.12.0-preview.16.zip) · [快速开始](快速开始.txt) · [隐私与问题反馈](PRIVACY.md)
+[下载 Windows 版](https://github.com/Dlochon/SaveMyQuota/releases/download/v0.12.0-preview.19/Save-My-Quota-Setup-0.12.0-preview.19.exe) · [快速开始](快速开始.txt) · [隐私与问题反馈](PRIVACY.md)
 
 <img src="docs/overview.png" width="480" alt="额度保护首页，显示五小时和每周额度、重置时间及可编辑的停工线">
 
@@ -36,9 +36,9 @@
 
 需要 Windows x64、.NET 8 桌面运行时和已登录的官方 Codex。预览版没有 Windows 发布者签名，请核对发布页上的文件名和 SHA-256。
 
-1. 下载 `Save-My-Quota-0.12.0-preview.16.zip`，完整解压到固定目录，双击 **CodexReserve.exe**。默认只监控。关掉窗口后，鼠标悬停在托盘图标上也能看余额和重置时间。
+1. 运行安装程序，可点「更改」选择位置。点「安装」，完成后可点「打开」，或等窗口自动关闭。以后从开始菜单打开 **Save My Quota**。绿色版不需要安装，请保留旁边的 Resources 文件夹。默认只监控。关掉窗口后，鼠标悬停在托盘图标上也能看余额和重置时间。
 2. 在「额度保护」勾选停工选项，设好五小时和每周的停工线，点「连接并启用保护」。默认值分别为 15% 和 5%，填 0 可关闭其中一项。任一项达到设定值就会触发。
-3. 第一次连接时，Codex 需要你的允许，才能在每次用完工具后通知 Save My Quota。看一下弹窗里的文件路径。比如你把软件解压到了 `D:\SaveMyQuota`，看到的命令就应该是 `D:\SaveMyQuota\CodexReserve.exe hook`。确认是你刚才打开的那个程序，再点「确定」，接着点「是」。如果路径对不上，先取消。
+3. 第一次连接时，Codex 需要你的允许，才能在每次用完工具后通知 Save My Quota。看一下弹窗里的文件路径。比如你把软件解压到了 `D:\SaveMyQuota`，看到的命令就应该是 `D:\SaveMyQuota\Resources\CodexReserve.exe hook`。这是软件给 Codex 用的内部入口。确认它位于你自己的安装文件夹下，再点「确定」，接着点「是」。如果路径对不上，先取消。
 
 **怎么知道连上了？** 看到「Codex 已授权」后，在 Codex 里新开一个本地对话，发一句「请运行命令，列出当前文件夹里的文件」。等它执行完，回到 Save My Quota 的「设置与记录」。如果「最近调用」显示的是刚才的时间，就说明软件收到了 Codex 的通知。
 
@@ -87,27 +87,29 @@ Save My Quota 在本机运行，不会把使用记录发给我。普通监控不
 
 ## 怎么更新
 
+旧版用户请优先用应用内更新。旧目录继续使用 CodexReserve.exe，原有连接地址不变。切换到安装版或移动绿色版前请先关闭随 Codex 启动、取消复工并退出旧版。换路径后请重新确认连接。带 Setup 的文件是安装版，带 Portable 的是绿色版，另一个 ZIP 供旧版更新器使用。
+
 只有点击「检查更新」后，程序才会查询 Dlochon/SaveMyQuota 的 GitHub Releases。预览版可升级到更高版本的预览版或正式版，正式版只接受正式版。查找最近 30 条中的适用版本。程序验证 GitHub 提供的 SHA-256、内置公钥对应的更新签名和各文件摘要。签名用于更新，不能证明首次下载的程序可信。
 
 更新前请先等 Codex 停工，保存首页改动，结束复工安排、停工测试及临时暂停。更新期间保护会短暂中断，临时规则会清除。程序在原目录备份被替换的文件并重启。若失败请检查 backup- 开头的文件夹。保留原程序路径可减少重新审核，仍应以 Codex 的实际提示为准。
 
-从尚无更新入口的旧版升级时，完整解压同一个新版 ZIP 到其他目录。退出旧版后运行新版目录中的 Update\UpdateSaveMyQuota.exe，选中旧版 CodexReserve.exe。不要混用各版文件或覆盖正在运行的目录。
+从尚无更新入口的旧版升级时，完整解压同一个新版 ZIP 到其他目录。退出旧版后运行绿色版中的 Resources\Update\UpdateSaveMyQuota.exe，选中旧版 CodexReserve.exe。不要混用各版文件或覆盖正在运行的目录。
 
 ## 已有自定义配置，或者想先测试连接？
 
 1. 需要 Windows x64、.NET 8 Desktop Runtime、已签名的官方 Codex CLI 和正常的 ChatGPT 登录。程序没有 Windows 发布者签名，建议从可信源码构建。
-2. 将整个文件夹放在当前用户控制、其他用户不能改写的固定目录，双击 CodexReserve.exe。默认只显示额度，关闭窗口会收到托盘，点退出才停止监控。仅观察时无需配置 Hook。
+2. 将整个文件夹放在当前用户控制、其他用户不能改写的固定目录，双击 Save My Quota.exe。默认只显示额度，关闭窗口会收到托盘，点退出才停止监控。仅观察时无需配置 Hook。
 3. 若要测试收尾，先关闭其他重要任务。在「额度保护」保持仅监控，按连接进度点击「连接 Codex」或「确认授权」并核对路径。仅在现有 Codex 用户目录没有 hooks.json 时，经确认新建该文件。若检测到旧版的独立标准配置，点击「更新连接」并确认后会先备份再切换路径。自定义配置需手动处理。手动合并时，在应用目录执行下列命令查看示例，仅追加 hooks.PostToolUse 数组中的一项，先备份、不要重复注册。
 
    ```powershell
-   .\CodexReserve.exe sample | Out-String
+   & ".\Save My Quota.exe" sample | Out-String
    ```
 4. 点「确认授权」，核对弹窗中的程序路径及权限，选择「是」。看到「Codex 已授权」后进入「设置与记录」，点击「测试停工（可选）」。
 5. 先保持「仅监控」，在测试会话运行一次无害工具，确认「最近调用」时间变化。再勾选启用、选择阈值、保存。填 0 停用该项收尾，额度仍会显示。达到任一已启用窗口的阈值就请求收尾。如果额度仍低但你想让 Codex 接着干，请先禁用或调整阈值。
 6. 勾选「只保护指定会话」并点「选择会话…」。按需通过 thread/list 请求当前账号最多 50 条近期未归档会话，列表显示标题、时间和本次启动后是否收到工具调用。官方响应可能包含文本预览，程序不显示、保存或上传预览，标题只在内存中使用。未确认的旧会话可执行一次无害工具后再查看。也可以粘贴会话 ID。选中父会话会覆盖 Hook 中明确归属于它的子任务，其他独立会话不受影响。子任务的停工回执不能授权父任务复工。
 7. 活动列表显示时间、会话与轮次指纹缩写。请在原会话检查未完成操作，再自行决定是否发送「继续」。
 
-- 常规设置保存开关、阈值和可选会话指纹于 `%LOCALAPPDATA%\CodexReserve\settings.json`。默认复工许可仅在内存有效。选择跨关机复工时，已确认停工的许可经 Windows 当前用户加密保存在同目录的 .resume 文件中。撤销、提交前或卸载对应连接时移除。旧版计划另在同级 once 目录保存账号和轮次摘要、策略、时间、额度与核验状态。卸载时如有旧版计划，先撤销许可并在官方客户端取消计划，再从托盘退出，运行同目录的 Uninstall.exe。它会先移除路径匹配的登录启动项，将本版本独立生成的 hooks.json 改名为备份，再删除应用运行文件。自定义连接需手动移除。个人设置、Codex 信任记录、文档和卸载器保留。直接删除文件夹不会触发清理。移动前先关闭随 Codex 启动。它只管理当前用户 Windows 登录启动项 `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` 中的 `SaveMyQuota`。若未识别到商店版进程，请手动打开程序。
+- 常规设置保存开关、阈值和可选会话指纹于 `%LOCALAPPDATA%\CodexReserve\settings.json`。默认复工许可仅在内存有效。选择跨关机复工时，已确认停工的许可经 Windows 当前用户加密保存在同目录的 .resume 文件中。撤销、提交前或卸载对应连接时移除。旧版计划另在同级 once 目录保存账号和轮次摘要、策略、时间、额度与核验状态。安装版从 Windows 设置的「应用」中卸载，绿色版运行 Resources\Uninstall.exe。确认后会退出对应的托盘程序，取消本连接待复工安排，移除匹配的启动项，备份配置并移除本程序的标准 Hook。已发送的消息和早期版本在 Codex 里另外创建的计划不受影响。遇到无法识别的自定义命令会暂停卸载。卸载器退出后由 Windows PowerShell 清理通过签名清单核验的文档、卸载器和空目录。个人设置、Codex 信任记录、备份及额外或修改过的文档保留。直接删除文件夹不会触发清理。移动前先关闭随 Codex 启动。它只管理当前用户 Windows 登录启动项 `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` 中的 `SaveMyQuota`。若未识别到商店版进程，请手动打开程序。
 
 </details>
 
@@ -202,6 +204,7 @@ $env:SMQ_BUILD='WindowPreview'
 python -X utf8 Tests/isolated.py --tray
 # 仅发布维护者可使用本机签名私钥打包。普通构建直接运行 dist/WindowPreview 中的程序。
 # python -X utf8 tools/package.py
+# python -X utf8 tools/distribute.py --test  # 在 Windows 构建安装版和绿色版
 ```
 
 运行 Tests/isolated.py 时可追加官方 codex.exe 的绝对路径。实验在当前目录创建全新临时 CODEX_HOME，使用真实 App Server，模型响应只来自回环地址上的脚本。WinLab 在不显示窗口的情况下运行托盘代码，用模拟额度和工具事件调用隔离副本中的 Hook。测试适配器通过持有任务的服务调用 turn/steer，把 Hook 输出交给测试轮次。不会授信、不测试 Codex 自身的 Hook 调度、真实模型遵从或可见界面。测试要求持有方报告匹配的 turn/completed，并与独立核对结果比对。省略 --tray 可独立运行协议测试。在管道受限的环境可用 `dotnet run --project Tests -c Release -- policy` 测试策略。

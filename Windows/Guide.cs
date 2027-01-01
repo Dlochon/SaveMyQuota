@@ -66,7 +66,7 @@ sealed partial class MonitorForm
                 if(policy.Enabled||check!=null){toolsFeedback.Text=Ui.T("请先在首页关闭保护并保存，结束停工测试。");return;}
                 if(MessageBox.Show(this,Ui.T("备份并移除本程序单独创建的停工连接？仍可查看额度。已发出的请求不会撤回。"),
                     Ui.T("断开停工连接"),MessageBoxButtons.OKCancel,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.OK)return;
-                Disconnect(Program.Home,Environment.ProcessPath!);
+                Disconnect(Program.Home,Program.HookExe);
                 compactReminder=null;
                 compactMenu.Checked=false;
                 Display(Review.Missing);
@@ -101,7 +101,7 @@ sealed partial class MonitorForm
                 using var limit=CancellationTokenSource.CreateLinkedTokenSource(stop.Token);
                 limit.CancelAfter(8000);
                 using var client=open();
-                found=await client.ReviewHook(Environment.ProcessPath!,Program.Home,limit.Token);
+                found=await client.ReviewHook(Program.HookExe,Program.Home,limit.Token);
             }
             catch { found=Review.Unavailable; }
             Post(() => {
@@ -146,7 +146,7 @@ sealed partial class MonitorForm
     }
     bool OfferSwitch()
     {
-        string current=Environment.ProcessPath!;
+        string current=Program.HookExe;
         var previous=Previous(Program.Home,current);
         if(previous==null)
         {
@@ -170,7 +170,7 @@ sealed partial class MonitorForm
             Review.Modified => (Ui.T("连接已变更，需重新授权"),Ui.T("重新授权")),
             Review.Disabled => (Ui.T("连接已在 Codex 中停用"),Ui.T("重新检查")),
             Review.Ready => (Ui.T("Codex 已授权"),Ui.T("重新检查连接")),
-            Review.Conflict when Previous(Program.Home,Environment.ProcessPath!)!=null => (Ui.T("Save My Quota 的位置已更改"),Ui.T("更新连接")),
+            Review.Conflict when Previous(Program.Home,Program.HookExe)!=null => (Ui.T("Save My Quota 的位置已更改"),Ui.T("更新连接")),
             Review.Conflict => (Ui.T("Codex 连接有冲突"),Ui.T("检查连接")),
             Review.Unavailable => (Ui.T("无法连接，请检查 Codex 登录"),Ui.T("重试连接")),
             _ => (Ui.T("正在检查 Codex 连接…"),Ui.T("检查中"))
@@ -209,7 +209,7 @@ sealed partial class MonitorForm
             }
             using var deadline=CancellationTokenSource.CreateLinkedTokenSource(stop.Token);
             deadline.CancelAfter(12000);
-            string exe=Environment.ProcessPath!;
+            string exe=Program.HookExe;
             var snapshot=await Task.Run(async () =>
             {
                 using var client=open();
@@ -348,7 +348,7 @@ sealed partial class MonitorForm
     async void ToggleCompact()
     {
         if(reviewing) return;
-        var exe=Environment.ProcessPath!;
+        var exe=Program.HookExe;
         if(File.Exists(CompactFlag))
         {
             compactReminder=null;

@@ -20,5 +20,6 @@
     <Compile Include="../Update/Bundle.cs" Link="Bundle.cs" />
     <Compile Include="../Windows/Updates.cs" Link="Updates.cs" />
   </ItemGroup>
+  <ItemGroup><Compile Include="../Setup/Remnants.cs" Link="Remnants.cs" /></ItemGroup>
 </Project>
 

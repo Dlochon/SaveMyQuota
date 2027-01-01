@@ -9,6 +9,8 @@ public sealed record HookSnapshot(Func<string,string,bool> Check,Func<string,str
 
 public static class Hook
 {
+    public static string RemovalSignal(string executable)=>@"Local\SMQ.Remove."+PipeName(executable);
+
     public static string PipeName(string executable)
     {
         string home=Environment.GetEnvironmentVariable("CODEX_HOME")

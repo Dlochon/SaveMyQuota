@@ -51,6 +51,13 @@ Tests/isolated.py
 Tests/queue_cancel.py
 Tests/queue_trial.py
 Tests/status.py
+Setup/Install.cs
+Setup/Registration.cs
+Setup/Remnants.cs
+Setup/Wizard.cs
+Setup/Setup.manifest
+Setup/Test.cs
+tools/distribute.py
 Uninstall/Cleanup.cs
 Uninstall/Program.cs
 Uninstall/Uninstall.csproj
@@ -71,6 +78,8 @@ Windows/Quota.ico
 Windows/RestartStore.cs
 Windows/Updates.cs
 Windows/Windows.csproj
+docs/download-en.svg
+docs/download-zh.svg
 docs/overview.png
 docs/复工一次.md
 docs/验收步骤.md

@@ -1,10 +1,12 @@
-﻿Save My Quota   Windows 0.12.0-preview.16 预览版
+﻿Save My Quota   Windows 0.12.0-preview.19 预览版
 
-English instructions: README.en.md. Settings → Language. Exit from the tray and reopen to apply.
+English instructions: Resources/README.en.md. Settings → Language. Exit from the tray and reopen to apply.
 「设置与记录 → 语言」可选择跟随系统、简体中文或 English，从托盘退出后重新打开生效。
 https://github.com/Dlochon/SaveMyQuota   ·   my@dlochon.com   ·   MIT
 
-先把整个文件夹解压到你控制的固定位置，双击 CodexReserve.exe。
+安装版从开始菜单打开 Save My Quota。绿色版完整解压后双击 Save My Quota.exe，请勿移走 Resources。
+Portable: extract the entire folder and open Save My Quota.exe. Keep Resources beside it.
+Resources 内的 CodexReserve.exe 用于连接 Codex。旧版原位更新继续使用原来的 CodexReserve.exe。
 SaveMyQuota.Check.exe 是复工检查程序，无需单独打开。
 需要 Windows x64、.NET 8 桌面运行时和已登录的官方 Codex CLI。
 如未找到引擎，打开「设置与记录 → Codex 连接」，选择已签名的官方 codex.exe，重开本程序。
@@ -24,10 +26,10 @@ Save My Quota 尚无 Windows 发布者签名，请核对首次下载来源。
 「测试停工（可选）」仅用于测试，会消耗模型额度。日常使用无需验收码。
 
 升级请点「设置与记录 → 检查更新 → 立即更新」。先确认任务已停并撤销复工安排。
-没有更新入口的旧版请退出托盘，完整解压新版到其他目录，运行其中的 Update\UpdateSaveMyQuota.exe，选中旧版程序。
+没有更新入口的旧版请退出托盘，完整解压新版到其他目录，运行绿色版中的 Resources\Update\UpdateSaveMyQuota.exe，选中旧版程序。
 想自动复工，先开启保护，点「自动复工设置…」并授权。默认跟进本次因额度暂停的主会话，每个未完成任务继续一次。连续模式只跟进这批任务。退出后失效。
 选「指定一个会话」可单独安排当前或下一条任务。
 只有指定会话支持跨关机复工，默认关闭。勾选「关机或退出后保留已确认的停工安排」后，等出现「已保存，可关机」再退出。重开本程序及 Codex 原会话后自动核对。未勾选时请保持原客户端和本程序运行。复工会消耗额度，已排队消息不能撤回，可能延迟执行。
-卸载前如有旧版计划，在 Codex 中取消。从托盘退出后双击 Uninstall.exe。
+在 Windows 设置中卸载安装版，或双击绿色版的 Resources\Uninstall.exe。
 卸载工具会移除本版本的登录启动项，备份独立连接配置，保留个人设置。不要直接删除文件夹。
-完整权限、升级和卸载说明见 README.md。English instructions in README.en.md.
+完整权限、升级和卸载说明见 Resources 下的 README.md。

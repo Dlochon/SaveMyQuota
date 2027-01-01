@@ -64,6 +64,7 @@ with tempfile.TemporaryDirectory(dir=output.parent) as folder:
     bundle = Path(folder) / output.name
     for part in parts:
         entries["CodexReserve/Update/"+part.name] = part.read_bytes()
+    entries["CodexReserve/Update/Entry.exe"] = (build / "Save My Quota.exe").read_bytes()
     manifest = Path(folder).resolve() / "update.json"
     signature = manifest.with_suffix(".sig")
     manifest.write_text(json.dumps({"Version": version, "Files": {

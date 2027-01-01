@@ -9,4 +9,12 @@
   </PropertyGroup>
   <ItemGroup><ProjectReference Include="../Core/Core.csproj" /></ItemGroup>
   <ItemGroup><Compile Include="../Update/Bundle.cs" Link="Bundle.cs" /></ItemGroup>
+  <!-- The public entry point loads the same assembly as the compatibility host. -->
+  <Target Name="PublishDesktopEntry" AfterTargets="Publish">
+    <CreateAppHost AppHostSourcePath="$(AppHostSourcePath)"
+                   AppHostDestinationPath="$(PublishDir)Save My Quota.exe"
+                   AppBinaryName="Resources\CodexReserve.dll"
+                   IntermediateAssembly="@(IntermediateAssembly->'%(FullPath)')"
+                   WindowsGraphicalUserInterface="true" />
+  </Target>
 </Project>
